@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Movie Explorer — Pro</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <h1>🎬 Movie Explorer Pro</h1>
+        </div>
+        <div class="header-actions">
+            <input id="searchInput" type="search" placeholder="Search movies, e.g. Inception" />
+            <select id="filterYear">
+        <option value="">All years</option>
+        <option value="2024">2024</option>
+        <option value="2023">2023</option>
+        <option value="2022">2022</option>
+        <option value="2021">2021</option>
+        <option value="2020">2020</option>
+      </select>
+            <select id="sortBy">
+        <option value="">Sort</option>
+        <option value="year">Year (desc)</option>
+        <option value="rating">IMDb Rating (desc)</option>
+      </select>
+            <button id="searchBtn">Search</button>
+            <button id="themeToggle">🌙</button>
+            <button id="bookmarksToggle" title="Bookmarks">🔖</button>
+        </div>
+    </header>
+
+    <main class="main-grid">
+        <aside class="sidebar">
+            <section class="trending">
+                <h2>🔥 Trending</h2>
+                <div id="trendingList"></div>
+            </section>
+
+            <section class="bookmarks">
+                <h2>🔖 Bookmarks</h2>
+                <div id="bookmarkList"></div>
+                <button id="clearBookmarks">Clear Bookmarks</button>
+            </section>
+        </aside>
+
+        <section class="content">
+            <div class="controls-row">
+                <div id="statusBar"></div>
+                <div id="paginationTop" class="pagination"></div>
+            </div>
+
+            <div id="movieContainer" class="movie-grid"></div>
+
+            <div id="infiniteLoader" class="loader">Scroll to load more...</div>
+
+            <div class="controls-bottom">
+                <div id="paginationBottom" class="pagination"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for movie details -->
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <button id="modalClose" class="modal-close">✖</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

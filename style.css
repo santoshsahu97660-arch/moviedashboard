@@ -1,0 +1,413 @@
+/* ======================
+    Base / Reset
+====================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Inter, system-ui, Arial;
+}
+
+:root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --muted: #6b7280;
+    --accent: #4a90e2;
+    --accent2: #3bb5c9;
+    --shadow: rgba(0, 0, 0, 0.08);
+}
+
+
+/* Dark Mode Variables */
+
+body.dark {
+    --bg: #0f172a;
+    --card: #111827;
+    --muted: #94a3b8;
+    --accent: #6bb4ff;
+    --shadow: rgba(255, 255, 255, 0.04);
+}
+
+body {
+    background: var(--bg);
+    color: white;
+    min-height: 100vh;
+}
+
+
+/* ======================
+        Header
+====================== */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+    padding: 14px 20px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    color: white;
+    flex-wrap: wrap;
+}
+
+.topbar .brand h1 {
+    font-size: 18px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.header-actions input[type=search],
+.header-actions select,
+.header-actions button {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    background: rgba(255, 255, 255, 0.95);
+    cursor: pointer;
+    color: black;
+}
+
+.header-actions button {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+
+/* ======================
+        Layout
+====================== */
+
+.main-grid {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 20px;
+    padding: 20px;
+}
+
+.sidebar {
+    width: 100%;
+}
+
+
+/* ======================
+    Trending Section
+====================== */
+
+.trending,
+.bookmarks {
+    background: var(--card);
+    padding: 12px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px var(--shadow);
+    margin-bottom: 14px;
+}
+
+.trending h2,
+.bookmarks h2 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: var(--muted);
+}
+
+#trendingList button {
+    display: block;
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(90deg, rgba(74, 144, 226, 0.10), rgba(74, 144, 226, 0.05));
+    color: white;
+}
+
+
+/* ======================
+    Bookmark List
+====================== */
+
+#bookmarkList .bm-item {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 8px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+#bookmarkList img {
+    width: 40px;
+    height: 55px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.bm-title {
+    flex: 1;
+    font-size: 13px;
+    color: white;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+#clearBookmarks {
+    width: 100%;
+    background: #ef4444;
+    color: white;
+    padding: 8px;
+    border-radius: 6px;
+    border: none;
+    margin-top: 6px;
+    cursor: pointer;
+}
+
+
+/* ======================
+      Movie Content
+====================== */
+
+.content {
+    min-height: 70vh;
+}
+
+.controls-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+#statusBar {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+
+/* Movie Grid Design */
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.movie-card {
+    background: var(--card);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px var(--shadow);
+    transition: 0.3s;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: fadeUp 0.4s ease forwards;
+}
+
+.movie-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.25);
+}
+
+.poster {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.meta {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.meta h3 {
+    font-size: 16px;
+    color: white;
+}
+
+.meta .row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.btn {
+    padding: 8px 10px;
+    border-radius: 7px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: white;
+}
+
+.btn-ghost {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: white;
+}
+
+
+/* ======================
+    Pagination
+====================== */
+
+.pagination {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.pagination button {
+    padding: 6px 10px;
+    background: var(--card);
+    border-radius: 6px;
+    border: none;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 4px 10px var(--shadow);
+}
+
+
+/* ======================
+    Skeleton Loader
+====================== */
+
+.skeleton-card {
+    height: 320px;
+    border-radius: 12px;
+    background: var(--card);
+    overflow: hidden;
+    position: relative;
+}
+
+.skeleton-shimmer {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient( 90deg, rgba(200, 200, 200, 0.05) 0%, rgba(255, 255, 255, 0.15) 50%, rgba(200, 200, 200, 0.05) 100%);
+    animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+
+/* Fade-up animation for cards */
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ======================
+        Modal
+====================== */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    background: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 50;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    width: 90%;
+    max-width: 900px;
+    background: var(--card);
+    padding: 20px;
+    border-radius: 12px;
+    overflow-y: auto;
+    max-height: 90vh;
+    animation: modalPop 0.25s ease forwards;
+}
+
+@keyframes modalPop {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.modal-close {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    border: none;
+    background: transparent;
+    font-size: 20px;
+    cursor: pointer;
+    color: white;
+}
+
+
+/* ======================
+        Toast
+====================== */
+
+.toast {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 18px;
+    background: #111;
+    padding: 10px 16px;
+    border-radius: 8px;
+    z-index: 80;
+    color: white;
+}
+
+.toast.hidden {
+    display: none;
+}
+
+
+/* ======================
+     Responsive
+====================== */
+
+@media (max-width: 900px) {
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+    .sidebar {
+        order: 2;
+    }
+    .content {
+        order: 1;
+    }
+}
